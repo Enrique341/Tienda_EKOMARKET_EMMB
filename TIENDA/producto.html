@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Detalle del Producto - Tienda EKOMARKET</title>
+  <link rel="icon" type="image/png" href="imagenes/logo.png">
+  
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    header {
+      background: #1B4D3E;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .product-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .product-info img {
+      width: 320px;
+      height: 320px;
+      border-radius: 15px;
+      object-fit: cover;
+      border: 3px solid hsl(55, 59%, 89%);
+    }
+
+    .details {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .details h2 {
+      margin-top: 0;
+      font-size: 2rem;
+      color: #1B4D3E;
+    }
+
+    .details p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .price {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #4CAF50;
+      margin: 15px 0;
+    }
+
+    /* Métodos de pago */
+    .payment-section {
+      margin-top: 30px;
+      padding: 20px;
+      border: 2px solid #4CAF50;
+      border-radius: 12px;
+      background: #f0f8f0;
+    }
+
+    .payment-section h3 {
+      margin-top: 0;
+      color: #1B4D3E;
+    }
+
+    .payment-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .pay-btn {
+      display: block;
+      background: #1B4D3E;
+      color: white;
+      text-align: center;
+      padding: 14px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: background 0.3s;
+    }
+
+    .pay-btn:hover {
+      background: #145237;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #1B4D3E;
+      color: white;
+      margin-top: 40px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .product-info {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .product-info img {
+        width: 100%;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Tienda EKOMARKET</h1>
+    <p>Productos 100% orgánicos directamente desde el Perú 🌱</p>
+  </header>
+
+  <div class="container">
+    <div class="product-info">
+      <img id="product-image" src="" alt="Producto seleccionado">
+      <div class="details">
+        <h2 id="product-name"></h2>
+        <p id="product-description"></p>
+        <div class="price" id="product-price"></div>
+      </div>
+    </div>
+
+    <div class="payment-section">
+      <h3>Métodos de Pago Disponibles</h3>
+      <div class="payment-methods">
+        <label><input type="radio" name="payment" value="yape"> Yape</label>
+        <label><input type="radio" name="payment" value="plin"> Plin</label>
+        <label><input type="radio" name="payment" value="tarjeta"> Tarjeta de Crédito/Débito</label>
+        <label><input type="radio" name="payment" value="transferencia"> Transferencia Bancaria</label>
+      </div>
+      <button class="pay-btn" onclick="confirmarCompra()">Pagar</button>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Tienda EKOMARKET - Gracias por preferir productos naturales 🌿
+  </footer>
+
+  <script>
+    // TODOS LOS PRODUCTOS CON SU INFORMACION CORTA PS JSJS
+    const productos = {
+      cafe: {
+        nombre: "Café Puro Orgánico",
+        descripcion: "Café cultivado en las montañas peruanas con técnicas sostenibles. Rico en antioxidantes y con un aroma único para tus mañanas.",
+        precio: "S/ 25.00",
+        imagen: "imagenes/cafe.jpg"
+      },
+      cacao: {
+        nombre: "Cacao Choco",
+        descripcion: "El cacao peruano es reconocido a nivel mundial por su sabor intenso y su calidad superior, ideal para postres y bebidas.",
+        precio: "S/ 15.00",
+        imagen: "imagenes/cacao.jpg"
+      },
+      platano: {
+        nombre: "Plátano",
+        descripcion: "Dulzura natural cosechada directamente de la selva peruana, perfecto para snacks y recetas saludables.",
+        precio: "S/ 5.00",
+        imagen: "imagenes/platano.jpg"
+      },
+      aguaje: {
+        nombre: "Aguaje",
+        descripcion: "Fruta amazónica rica en vitaminas y antioxidantes. Ideal para jugos y postres saludables.",
+        precio: "S/ 8.00",
+        imagen: "imagenes/aguaje.jpg"
+      },
+      camote: {
+        nombre: "Camote",
+        descripcion: "Energía natural y nutritiva, rico en fibra y vitaminas para comidas saludables y balanceadas.",
+        precio: "S/ 3.00 / kilo",
+        imagen: "imagenes/camote.jpg"
+      },
+      naranja: {
+        nombre: "Naranja",
+        descripcion: "Jugosa y refrescante, cultivada bajo el sol peruano para ofrecer un sabor único y natural.",
+        precio: "S/ 3.00 / kilo",
+        imagen: "imagenes/naranja.jpg"
+      },
+        mandarina: {
+        nombre: "Mandarina Orgánica",
+        descripcion: "Mandarinas dulces, fáciles de pelar y llenas de vitamina C. Perfectas para snacks y zumos naturales.",
+        precio: "S/ 3.00 / kilo",
+        imagen: "imagenes/mandarina.webp"
+      },
+        piña: {
+        nombre: "Piña ",
+        descripcion: "Piña jugosa y refrescante, cultivada de forma natural. Ideal para jugos, postres o como snack tropical.",
+        precio: "S/ 3.00 / kilo",
+        imagen: "imagenes/piña.jpg"
+       },
+        queso: {
+        nombre: "Queso Artesanal",
+        descripcion: "Quesos producidos de forma tradicional en las alturas peruanas, con un sabor auténtico y natural.",
+        precio: "S/ 15.00",
+        imagen: "imagenes/queso.jpg"
+      },
+        maiz: {
+        nombre: "maiz",
+        descripcion: "Maíz morado, perfecto para chicha morada, postres y preparaciones tradicionales; alto en antioxidantes.",
+        precio: "S/ 3.00 / kilo",
+        imagen: "imagenes/maiz.jpg"
+      },
+        papa: {
+        nombre: "Papa Andina",
+        descripcion: "Variedades nativas de papa, con textura y sabor ideales para cualquier receta peruana.",
+        precio: "S/ 3.50 / kilo",
+        imagen: "imagenes/papa.jpg"
+      },
+        choclo: {
+        nombre: "Choclo",
+        descripcion: "Choclo tierno y sabroso, perfecto para acompañar platos o preparar deliciosas recetas tradicionales.",
+        precio: "S/ 4.50 / kilo",
+        imagen: "imagenes/choclo.jpg"
+      }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const productoId = urlParams.get('producto');
+
+    if (productos[productoId]) {
+      const producto = productos[productoId];
+      document.getElementById('product-name').innerText = producto.nombre;
+      document.getElementById('product-description').innerText = producto.descripcion;
+      document.getElementById('product-price').innerText = producto.precio;
+      document.getElementById('product-image').src = producto.imagen;
+    } else {
+      document.querySelector('.container').innerHTML = "<h2>Producto no encontrado</h2>";
+    }
+
+    function confirmarCompra() {
+      alert("Gracias por tu compra con Ekomarket, ¡esperamos verte pronto! 😊");
+    }
+  </script>
+
+</body>
+</html>

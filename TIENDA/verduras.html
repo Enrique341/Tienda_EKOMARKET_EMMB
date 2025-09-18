@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Verduras - Tienda EKOMARKET</title>
+  <link rel="icon" type="image/png" href="imagenes/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    nav {
+      background: #1B4D3E;
+      padding: 15px 0;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+    nav a:hover {
+      color: #DAF7A6;
+      transform: scale(1.1);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.8rem;
+      margin-top: 40px;
+      color: #2E8B57;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      padding: 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeIn 0.8s ease-in-out;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card h3 {
+      text-align: center;
+      color: #2E8B57;
+      margin: 15px 0 5px 0;
+      font-size: 1.4rem;
+    }
+
+    .card p {
+      padding: 0 15px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #333;
+      flex-grow: 1;
+    }
+
+    .price {
+      display: block;
+      text-align: center;
+      margin: 10px 0;
+      font-weight: bold;
+      color: #28B463;
+      font-size: 1.1rem;
+    }
+
+    .btn {
+      display: block;
+      text-align: center;
+      background: #1B4D3E;
+      color: #fff;
+      padding: 10px;
+      text-decoration: none;
+      border-radius: 8px;
+      margin: 10px auto 15px auto;
+      width: 80%;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #28B463;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #1B4D3E;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="verduras.html">Verduras</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2 class="section-title">Verduras Frescas</h2>
+    <div class="grid">
+      
+      <div class="card">
+        <img src="imagenes/papa.jpg" alt="Papa">
+        <h3>Papa</h3>
+        <p>La papa peruana es reconocida mundialmente por su sabor y variedad. Perfecta para todo tipo de platillos.</p>
+        <span class="price">S/ 3.50</span>
+        <a class="btn" href="producto.html?producto=papa">Comprar</a>
+      </div>
+
+      <div class="card">
+        <img src="imagenes/camote.jpg" alt="Camote">
+        <h3>Camote</h3>
+        <p>Camote dulce, ideal para guarniciones y postres saludables.</p>
+        <span class="price">S/ 4.00</span>
+        <a class="btn" href="producto.html?producto=camote">Comprar</a>
+      </div>
+
+      <div class="card">
+        <img src="imagenes/choclo.jpg" alt="Choclo">
+        <h3>Choclo</h3>
+        <p>Maíz fresco, de granos grandes y dulces, perfecto para acompañar cualquier comida.</p>
+        <span class="price">S/ 4.50</span>
+        <a class="btn" href="producto.html?producto=choclo">Comprar</a>
+      </div>
+
+      <div class="card">
+        <img src="imagenes/zanahoria.jpg" alt="Zanahoria">
+        <h3>Zanahoria</h3>
+        <p>Zanahoria fresca, crujiente y llena de nutrientes para una alimentación balanceada.</p>
+        <span class="price">S/ 2.50</span>
+        <a class="btn" href="producto.html?producto=zanahoria">Comprar</a>
+      </div>
+
+      <div class="card">
+        <img src="imagenes/brocoli.jpg" alt="Brócoli">
+        <h3>Brócoli</h3>
+        <p>Brócoli orgánico, lleno de nutrientes y antioxidantes naturales.</p>
+        <span class="price">S/ 5.00</span>
+        <a class="btn" href="producto.html?producto=brocoli">Comprar</a>
+      </div>
+
+      <div class="card">
+        <img src="imagenes/lechuga.jpg" alt="Lechuga">
+        <h3>Lechuga</h3>
+        <p>Lechuga crujiente, ideal para ensaladas frescas y saludables.</p>
+        <span class="price">S/ 2.50</span>
+        <a class="btn" href="producto.html?producto=lechuga">Comprar</a>
+      </div>
+
+      <div class="card">
+        <img src="imagenes/pepino.png" alt="Pepino">
+        <h3>Pepino</h3>
+        <p>Pepino fresco y jugoso, perfecto para ensaladas y jugos naturales.</p>
+        <span class="price">S/ 3.00</span>
+        <a class="btn" href="producto.html?producto=pepino">Comprar</a>
+      </div>
+
+      <div class="card">
+        <img src="imagenes/tomate.webp" alt="Tomate">
+        <h3>Tomate</h3>
+        <p>Tomate orgánico, cultivado sin pesticidas y con un sabor inigualable.</p>
+        <span class="price">S/ 4.20</span>
+        <a class="btn" href="producto.html?producto=tomate">Comprar</a>
+      </div>
+
+      <div class="card">
+        <img src="imagenes/cebolla.png" alt="Cebolla">
+        <h3>Cebolla</h3>
+        <p>Cebolla fresca, ideal para sazonar y dar sabor a tus comidas.</p>
+        <span class="price">S/ 2.80</span>
+        <a class="btn" href="producto.html?producto=cebolla">Comprar</a>
+      </div>
+
+      <div class="card">
+        <img src="imagenes/espinaca.jpg" alt="Espinaca">
+        <h3>Espinaca</h3>
+        <p>Espinaca fresca y nutritiva, ideal para ensaladas, jugos y comidas saludables.</p>
+        <span class="price">S/ 3.80</span>
+        <a class="btn" href="producto.html?producto=espinaca">Comprar</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>2025 - Tienda EKOMARKET | Verduras frescas y naturales</p>
+  </footer>
+</body>
+</html>
